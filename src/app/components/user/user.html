@@ -1,0 +1,89 @@
+<div class="users-page">
+  <!-- User Form -->
+  <div class="card form-card">
+    <h2>{{ editingUser ? 'Edit User' : 'Add User' }}</h2>
+    <form (ngSubmit)="submit()" #f="ngForm" autocomplete="off" class="form-grid">
+      <input type="hidden" name="Id" [(ngModel)]="id">
+
+      <label class="field">
+        <span>Name</span>
+        <input name="Name" [(ngModel)]="name" required />
+      </label>
+
+      <label class="field">
+        <span>Email</span>
+        <input name="Email" type="email" [(ngModel)]="email" required />
+      </label>
+
+      <label class="field">
+        <span>Mobile</span>
+        <input name="Mobile" [(ngModel)]="mobile" />
+      </label>
+
+      <!-- <label class="field">
+        <span>Password</span>
+        <input name="password" type="password" [(ngModel)]="password" />
+      </label> -->
+
+      <label class="field file-field">
+        <span>Image</span>
+        <input type="file" (change)="onFileSelected($event)" accept="image/*" />
+      </label>
+
+      <div class="preview" *ngIf="previewUrl">
+        <p>Preview</p>
+        <img [src]="previewUrl" alt="preview" />
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" type="submit">{{ editingUser ? 'Update' : 'Add' }}</button>
+        <button class="btn" type="button" (click)="resetForm()">Reset</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- User List -->
+  <div class="card list-card">
+    <h3>Users</h3>
+    <div class="table-wrap">
+      <table class="user-table">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th style="width:160px">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let u of users">
+            <td>{{ u.id }}</td>
+            <td>
+              <div class="thumb" (click)="openImageModal(u.image)" title="View Image">
+                <img [src]="imageUrl(u.image)" alt="User Image" />
+              </div>
+            </td>
+            <td>{{ u.name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.mobile }}</td>
+            <td>
+              <button class="btn" (click)="edit(u)">Edit</button>
+              <!-- <button class="btn danger" (click)="delete(u.id)">Delete</button> -->
+               <button class="btn danger">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Image Modal -->
+  <div class="modal-backdrop" *ngIf="modalImage" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <button class="modal-close" (click)="closeModal()">X</button>
+      <img [src]="imageUrl(modalImage)" alt="full-image" />
+    </div>
+  </div>
+</div>
